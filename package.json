@@ -1,0 +1,30 @@
+{
+  "name": "phonedesk",
+  "version": "0.1.0",
+  "description": "PhoneDesk - Android and iPhone screen companion for Windows",
+  "main": "src/main.js",
+  "author": "PhoneDesk",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "app.phonedesk.desktop",
+    "productName": "PhoneDesk",
+    "directories": { "output": "release" },
+    "files": ["src/**/*", "package.json"],
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

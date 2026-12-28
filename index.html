@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;">
+  <title>PhoneDesk</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">P</div><div><strong>PhoneDesk</strong><small>DEVICE STUDIO</small></div></div>
+      <div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <button class="nav-item active" data-view="workspace"><span>▣</span> Рабочая область</button>
+      <button class="nav-item" data-view="devices"><span>▤</span> Устройства</button>
+      <button class="nav-item" data-view="tools"><span>✎</span> Инструменты</button>
+      <div class="side-label lower">ПРИЛОЖЕНИЕ</div>
+      <button class="nav-item" data-view="settings"><span>⚙</span> Настройки</button>
+      <div class="sidebar-bottom">
+        <div class="connection-dot"></div>
+        <div><b>Локальный режим</b><small>Данные остаются на ПК</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">PHONE MANAGEMENT</div><h1 id="pageTitle">Рабочая область</h1></div>
+        <div class="top-actions">
+          <span class="version">EARLY ACCESS · 0.1.0</span>
+          <button id="themeToggle" class="icon-button" title="Переключить тему">☼</button>
+          <button id="languageToggle" class="icon-button" title="Сменить язык">RU</button>
+          <div class="avatar">PD</div>
+        </div>
+      </header>
+
+      <section id="workspaceView" class="view">
+        <div class="welcome-row">
+          <div><h2>Подключите своё устройство</h2><p>Выберите способ подключения. Телефон и компьютер должны находиться в одной сети для Wi-Fi.</p></div>
+          <div class="live-pill"><i></i> СИСТЕМА ГОТОВА</div>
+        </div>
+        <div class="device-grid">
+          <article class="device-card android-card">
+            <div class="device-top"><div class="device-icon android">A</div><span class="status-tag">ИНТЕРАКТИВНОЕ УПРАВЛЕНИЕ</span></div>
+            <h3>Android</h3><p>Трансляция экрана, управление мышью и клавиатурой через USB или Wi-Fi.</p>
+            <div class="device-actions"><button class="primary-btn" id="scanAndroid">Найти Android</button><button class="subtle-btn" id="androidHelp">Как подключить?</button></div>
+          </article>
+          <article class="device-card iphone-card">
+            <div class="device-top"><div class="device-icon apple">●</div><span class="status-tag blue">AIRPLAY · ПРИЁМ</span></div>
+            <h3>iPhone / iPad</h3><p>Беспроводная трансляция экрана через AirPlay. Управление касаниями ограничено возможностями iOS.</p>
+            <div class="device-actions"><button class="primary-btn" id="iphoneHelp">Настроить AirPlay</button><button class="subtle-btn" id="iphoneInfo">Возможности</button></div>
+          </article>
+        </div>
+
+        <div class="section-heading"><div><h2>Подключённые устройства</h2><p>Устройства, обнаруженные через Android Debug Bridge</p></div><button class="text-btn" id="refreshDevices">↻ Обновить</button></div>
+        <div id="deviceList" class="device-list">
+          <div class="empty-state"><div class="empty-icon">⌁</div><b>Пока нет подключённых устройств</b><span>Подключите телефон по USB с включённой отладкой или настройте беспроводное ADB-подключение.</span></div>
+        </div>
+
+        <div class="section-heading wifi-heading"><div><h2>Беспроводное подключение Android</h2><p>Введите IP-адрес и порт, показанные в настройках беспроводной отладки телефона.</p></div></div>
+        <div class="wifi-panel"><div class="input-wrap"><span>⌁</span><input id="wifiAddress" placeholder="192.168.1.25:5555" autocomplete="off"></div><button id="wifiConnect" class="primary-btn">Подключить по Wi-Fi</button><span id="wifiStatus" class="inline-status"></span></div>
+
+        <div class="notice"><span>ⓘ</span><div><b>О приватности</b><p>PhoneDesk использует локальное подключение. Не подключайтесь к неизвестным устройствам и подтверждайте отладку только на собственном телефоне.</p></div></div>
+      </section>
+
+      <section id="devicesView" class="view hidden"><div class="simple-panel"><h2>Устройства</h2><p>Здесь будут отображаться сохранённые и активные устройства. Нажмите «Найти Android» на рабочей области, чтобы выполнить поиск.</p><button class="primary-btn" data-go="workspace">Перейти к подключению</button></div></section>
+      <section id="toolsView" class="view hidden"><div class="simple-panel"><h2>Инструменты</h2><p>Набор инструментов для работы с трансляцией.</p><div class="tool-grid"><div class="tool-tile"><b>✎ Рисование</b><span>Карандаш, маркер, фигуры и ластик поверх предпросмотра.</span></div><div class="tool-tile"><b>▣ Скриншоты</b><span>Сохранение кадров трансляции на компьютер.</span></div><div class="tool-tile"><b>◉ Запись</b><span>Запись сессии в видеофайл — следующий этап разработки.</span></div></div></div></section>
+      <section id="settingsView" class="view hidden"><div class="simple-panel"><h2>Настройки</h2><div class="setting-row"><div><b>Оформление</b><span>Светлая или тёмная тема приложения</span></div><button class="subtle-btn" id="settingsTheme">Переключить тему</button></div><div class="setting-row"><div><b>Язык</b><span>Русский / English</span></div><button class="subtle-btn" id="settingsLang">Сменить язык</button></div><div class="setting-row"><div><b>Android Bridge</b><span>ADB и scrcpy должны быть установлены в Windows</span></div><button class="subtle-btn" id="openScrcpy">Официальный сайт scrcpy ↗</button></div></div></section>
+
+      <footer><span>PhoneDesk <b>0.1.0</b></span><span>Сделано для Windows · Локальное подключение</span></footer>
+    </main>
+  </div>
+  <div id="modal" class="modal hidden"><div class="modal-card"><button id="modalClose" class="modal-close">×</button><div id="modalContent"></div></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
